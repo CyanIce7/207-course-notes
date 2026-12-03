@@ -180,6 +180,7 @@ public class NumberTriangle {
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
+      NumberTriangle[] previousRow = null;
 
     String line = br.readLine();
     while (line != null) {
@@ -192,8 +193,31 @@ public class NumberTriangle {
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+        String[] parts = line.trim().split("\\s+");
 
-      // read the next line
+        // Build one NumberTriangle per number in this row.
+        NumberTriangle[] currentRow = new NumberTriangle[parts.length];
+        for (int i = 0; i < parts.length; i++) {
+            currentRow[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+        }
+
+        // First line: this is the root of the whole structure.
+        if (previousRow == null) {
+            top = currentRow[0];
+        } else {
+            // Wire the previous row's nodes to this row's nodes.
+            // previousRow[i].left  == currentRow[i]
+            // previousRow[i].right == currentRow[i + 1]
+            // Note the aliasing: currentRow[i + 1] is BOTH the right child of
+            // previousRow[i] AND the left child of previousRow[i + 1].
+            for (int i = 0; i < previousRow.length; i++) {
+                previousRow[i].setLeft(currentRow[i]);
+                previousRow[i].setRight(currentRow[i + 1]);
+            }
+        }
+        previousRow = currentRow;
+
+        // read the next line
       line = br.readLine();
     }
     br.close();

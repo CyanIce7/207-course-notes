@@ -87,22 +87,18 @@ public class OrderSummary {
     // TODO (Extract Method, 13.2): everything from here down is one job —
     //      formatting the report. Pull it out into its own well-named method
     //      (and the per-item line into a second one).
-      return getString(customer, itemNames, itemPrices, premiumCount, subtotal, discount, tax, total);
-  }
-
-    private static String getString(String customer, String[] itemNames, double[] itemPrices, int premiumCount, double subtotal, double discount, double tax, double total) {
-        StringBuilder report = new StringBuilder();
-        report.append("Order summary for ").append(customer).append("\n");
-        report.append("----------------------\n");
-        for (int i = 0; i < itemNames.length; i++) {
-          report.append(String.format(Locale.US, "%s: $%.2f\n", itemNames[i], itemPrices[i]));
-        }
-        report.append(String.format(Locale.US, "Items: %d\n", itemNames.length));
-        report.append(String.format(Locale.US, "Premium items: %d\n", premiumCount));
-        report.append(String.format(Locale.US, "Subtotal: $%.2f\n", subtotal));
-        report.append(String.format(Locale.US, "Discount: $%.2f\n", discount));
-        report.append(String.format(Locale.US, "Tax: $%.2f\n", tax));
-        report.append(String.format(Locale.US, "Total: $%.2f", total));
-        return report.toString();
+    StringBuilder report = new StringBuilder();
+    report.append("Order summary for ").append(customer).append("\n");
+    report.append("----------------------\n");
+    for (int i = 0; i < itemNames.length; i++) {
+      report.append(String.format(Locale.US, "%s: $%.2f\n", itemNames[i], itemPrices[i]));
     }
+    report.append(String.format(Locale.US, "Items: %d\n", itemNames.length));
+    report.append(String.format(Locale.US, "Premium items: %d\n", premiumCount));
+    report.append(String.format(Locale.US, "Subtotal: $%.2f\n", subtotal));
+    report.append(String.format(Locale.US, "Discount: $%.2f\n", discount));
+    report.append(String.format(Locale.US, "Tax: $%.2f\n", tax));
+    report.append(String.format(Locale.US, "Total: $%.2f", total));
+    return report.toString();
+  }
 }

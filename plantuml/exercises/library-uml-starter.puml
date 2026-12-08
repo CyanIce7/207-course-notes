@@ -31,17 +31,15 @@ abstract class Item {
 '       or just the value of a loan-period field?
 
 interface Borrowable {
-    - title: String
-    - uniqueCatalogueNumber: int
     - maxBorrowDuration : int
     + borrow()
 }
 
-class Book implements Borrowable {
+class Book {
     + borrow()
 }
 
-class DVD implements Borrowable {
+class DVD {
     + borrow()
 }
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
@@ -65,5 +63,10 @@ class Librarian {
 '       to know about it.
 
 ' TODO: add the arrows between all of your types.
+Borrowable <|.. Book
+Borrowable <|.. DVD
+Item <|-- Book
+Item <|-- DVD
+Item <|-- Reference
 
 @enduml
